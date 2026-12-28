@@ -1,0 +1,1257 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F6F2EA">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>دولابي — البس إيه النهارده</title>
+<style>
+:root{
+  --bg:#F6F2EA; --card:#FFFDF8; --ink:#1F1B17; --muted:#6E675D;
+  --line:#E7DFD1; --green:#2F6B5E; --green-d:#245248; --green-soft:#E4EEE9;
+  --terra:#B4552A; --terra-soft:#F7E8DF; --warn:#8A4B12; --warn-soft:#FBEFDF;
+  --r:20px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg)}
+body{
+  color:var(--ink); font-size:16px; line-height:1.7;
+  font-family:"Noto Kufi Arabic","Noto Naskh Arabic","Noto Sans Arabic","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+button{font:inherit;color:inherit}
+h1,h2,h3,p{margin:0}
+img{display:block;max-width:100%}
+#app{max-width:520px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+#topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px 6px}
+#topbar .brand{font-size:21px;font-weight:700;letter-spacing:-.2px}
+#topbar .day{font-size:12.5px;color:var(--muted);font-weight:600}
+main{flex:1;display:flex;flex-direction:column;gap:14px;padding:8px 16px 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.card h2{font-size:17px;font-weight:700}
+.card .hint{font-size:13.5px;color:var(--muted);line-height:1.6}
+.stack{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;align-items:center;gap:10px}
+.spread{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;
+  border-radius:16px;border:1px solid transparent;background:var(--green);color:#fff;
+  font-weight:700;font-size:16.5px;cursor:pointer;padding:0 16px;transition:transform .06s ease,opacity .15s ease
+}
+.btn:active{transform:scale(.985)}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn.terra{background:var(--terra)}
+.btn.soft{background:var(--green-soft);color:var(--green-d);border-color:#CFE0D8}
+.btn.danger{background:transparent;border-color:#E4C6BD;color:#8E2F1C}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.btn.small{min-height:44px;font-size:15px;border-radius:13px}
+.btn.icon{width:44px;min-height:44px;padding:0;border-radius:14px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28)}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;
+  border:1px solid var(--line);background:#fff;font-size:14.5px;font-weight:600;cursor:pointer
+}
+.chip.on{background:var(--green-soft);border-color:#9DC3B4;color:var(--green-d)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+/* weather */
+.weather{
+  position:relative;overflow:hidden;border:none;border-radius:24px;padding:16px 18px;
+  background:linear-gradient(155deg,#356F62 0%,#245248 100%);color:#fff;
+  box-shadow:0 8px 22px rgba(36,82,72,.18)
+}
+.weather:after{
+  content:"";position:absolute;left:-60px;top:-70px;width:190px;height:190px;border-radius:50%;
+  background:rgba(255,255,255,.07)
+}
+.weather .loc{font-size:13px;opacity:.82;font-weight:600}
+.weather .temp{font-size:42px;font-weight:700;line-height:1.1;letter-spacing:-1px}
+.weather .feel{font-size:13.5px;opacity:.85}
+.weather .range{font-size:13px;opacity:.8}
+.weather .band{
+  display:inline-flex;align-items:center;padding:5px 12px;border-radius:999px;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);font-size:13px;font-weight:700
+}
+/* pieces */
+.piece{display:flex;align-items:center;gap:11px;padding:8px 10px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.piece img{width:62px;height:62px;border-radius:11px;object-fit:cover;background:#EFE9DE;flex:none}
+.piece .meta{display:flex;flex-direction:column;gap:0;min-width:0;line-height:1.45}
+.piece .k{font-size:12px;color:var(--muted);font-weight:600}
+.piece .v{font-size:15.5px;font-weight:700;line-height:1.5}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;border:1px solid rgba(0,0,0,.18);vertical-align:-1px;margin-inline-end:6px}
+/* wardrobe grid */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;text-align:right;padding:0;cursor:pointer}
+.tile img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#EFE9DE}
+.tile .cap{padding:9px 11px 11px}
+.tile .cap b{display:block;font-size:14px;font-weight:700}
+.tile .cap span{font-size:12.5px;color:var(--muted)}
+.section-label{font-size:13px;font-weight:700;color:var(--muted);margin:6px 2px 0}
+/* add form */
+.photo-box svg{width:46px;height:46px;color:var(--green);opacity:.9}
+.photo-box{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  border:1.5px dashed #CFC5B4;border-radius:18px;padding:26px 16px;background:#FBF7EF;text-align:center
+}
+.photo-box .ph{font-size:14px;color:var(--muted)}
+.preview{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#EFE9DE}
+.preview img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.preview .change{position:absolute;inset-inline-end:10px;bottom:10px}
+.field-label{font-size:14px;font-weight:700;margin-bottom:8px;display:block}
+.swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.sw{position:relative;width:100%;aspect-ratio:1/1;border-radius:50%;border:1px solid rgba(0,0,0,.14);cursor:pointer;padding:0}
+.sw.on{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--green)}
+.sw.on:after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #fff}
+.sw-name{font-size:12px;color:var(--muted);text-align:center;margin-top:6px;font-weight:600}
+/* misc */
+.note{font-size:13px;color:var(--muted);line-height:1.65}
+.warnbox{background:var(--warn-soft);border:1px solid #EBD3AE;color:var(--warn);border-radius:14px;padding:12px 14px;font-size:14px;font-weight:600}
+.empty{text-align:center;padding:26px 14px}
+.empty .big{font-size:34px;margin-bottom:8px}
+.list-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 2px;border-bottom:1px solid var(--line);font-size:15px}
+.list-row:last-child{border-bottom:0}
+.radio{width:22px;height:22px;border-radius:50%;border:2px solid #C9BFAD;flex:none}
+.radio.on{border-color:var(--green);background:radial-gradient(circle,var(--green) 0 46%,transparent 47%)}
+input[type=number],input[type=text]{
+  font:inherit;font-size:17px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:#fff;width:100%;color:var(--ink)
+}
+/* tabs */
+#tabs{
+  position:fixed;inset-inline:0;bottom:0;z-index:40;display:flex;justify-content:center;
+  background:rgba(255,253,248,.97);border-top:1px solid var(--line);
+  padding:6px 8px calc(6px + env(safe-area-inset-bottom));backdrop-filter:blur(10px)
+}
+#tabs .inner{display:flex;width:100%;max-width:520px}
+#tabs button{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;
+  padding:7px 0 5px;font-size:11.5px;font-weight:700;color:#8C8478;cursor:pointer
+}
+#tabs button.on{color:var(--green)}
+#tabs svg{width:23px;height:23px}
+/* toast + sheet */
+#toast{
+  position:fixed;inset-inline:0;bottom:calc(96px + env(safe-area-inset-bottom));display:flex;justify-content:center;
+  pointer-events:none;z-index:60;padding:0 16px
+}
+#toast .t{
+  background:#1F1B17;color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;
+  opacity:0;transform:translateY(8px);transition:opacity .2s ease,transform .2s ease;max-width:100%
+}
+#toast.show .t{opacity:1;transform:translateY(0)}
+#sheet{position:fixed;inset:0;z-index:80;display:none;align-items:flex-end;justify-content:center;background:rgba(24,20,16,.45)}
+#sheet.open{display:flex}
+#sheet .panel{
+  width:100%;max-width:520px;background:var(--card);border-radius:24px 24px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));
+  max-height:92dvh;overflow:auto
+}
+#sheet .grab{width:44px;height:5px;border-radius:99px;background:#DED5C6;margin:2px auto 14px}
+#sheet .panel img.full{width:100%;border-radius:16px;background:#EFE9DE;object-fit:contain;max-height:62dvh}
+.hidden{display:none!important}
+.weather .unit{font-size:17px;font-weight:600;opacity:.82;margin-inline-start:7px;letter-spacing:0}
+.empty .big{width:54px;height:54px;margin:0 auto 10px;color:var(--green);opacity:.9}
+.empty .big svg{width:100%;height:100%}
+.step{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--muted);line-height:1.65}
+.step .num{flex:none;width:23px;height:23px;border-radius:50%;background:var(--green-soft);color:var(--green-d);
+  font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:3px}
+.btn.small{white-space:nowrap}
+.btn.small svg{width:19px;height:19px;flex:none}
+.weather .temp{display:flex;align-items:baseline}
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div>
+      <div class="brand">دولابي</div>
+      <div class="day" id="dayline">البس إيه النهارده</div>
+    </div>
+  </header>
+  <main id="view"></main>
+  <nav id="tabs"><div class="inner" id="tabsInner"></div></nav>
+</div>
+<div id="toast"><div class="t"></div></div>
+<div id="sheet"><div class="panel" id="sheetPanel"></div></div>
+
+<script>
+"use strict";
+/* ---------- ثوابت ---------- */
+var CATS = [
+  {id:"tshirt",  name:"تيشيرت", group:"top"},
+  {id:"shirt",   name:"قميص",   group:"top"},
+  {id:"sweater", name:"سويتر",  group:"top"},
+  {id:"jacket",  name:"جاكيت",  group:"outer"},
+  {id:"pants",   name:"بنطلون", group:"bottom"},
+  {id:"shorts",  name:"شورت",   group:"bottom"},
+  {id:"shoes",   name:"حذاء",   group:"shoes"}
+];
+var GROUPS = {top:"حاجة من فوق", outer:"طبقة خارجية", bottom:"حاجة من تحت", shoes:"حذاء"};
+var GROUP_ORDER = ["top","outer","bottom","shoes"];
+var WARMTH = {1:"خفيف", 2:"متوسط", 3:"تقيل"};
+
+var COLORS = [
+  {id:"white",   name:"أبيض",      hex:"#F3F1EA", neutral:true},
+  {id:"black",   name:"أسود",      hex:"#232120", neutral:true},
+  {id:"gray",    name:"رمادي",     hex:"#8B8B87", neutral:true},
+  {id:"beige",   name:"بيج",       hex:"#D8C6A6", neutral:true},
+  {id:"navy",    name:"كحلي",      hex:"#20345A", neutral:true},
+  {id:"denim",   name:"جينز",      hex:"#3E6B96", neutral:true},
+  {id:"blue",    name:"أزرق",      hex:"#2E6DB4", hue:212},
+  {id:"sky",     name:"أزرق فاتح", hex:"#7FB6DD", hue:202},
+  {id:"green",   name:"أخضر",      hex:"#2F7A4F", hue:145},
+  {id:"olive",   name:"زيتي",      hex:"#6C6B3C", hue:62},
+  {id:"red",     name:"أحمر",      hex:"#B3352C", hue:3},
+  {id:"maroon",  name:"نبيتي",     hex:"#6E2230", hue:345},
+  {id:"brown",   name:"بني",       hex:"#6B4A32", hue:25},
+  {id:"yellow",  name:"أصفر",      hex:"#DFB03C", hue:45},
+  {id:"orange",  name:"برتقالي",   hex:"#D9762B", hue:28},
+  {id:"pink",    name:"بمبي",      hex:"#D98CA0", hue:345},
+  {id:"purple",  name:"بنفسجي",    hex:"#6C4A8C", hue:275},
+  {id:"teal",    name:"تركواز",    hex:"#2E9E9E", hue:180}
+];
+
+var CITIES = [
+  {name:"الخصوص",  lat:30.1597, lon:31.3142},
+  {name:"المرج",   lat:30.1600, lon:31.3400},
+  {name:"القاهرة", lat:30.0444, lon:31.2357},
+  {name:"الجيزة",  lat:30.0131, lon:31.2089},
+  {name:"الإسكندرية", lat:31.2001, lon:29.9187},
+  {name:"طنطا",    lat:30.7865, lon:31.0004},
+  {name:"المنصورة", lat:31.0409, lon:31.3785},
+  {name:"أسيوط",   lat:27.1809, lon:31.1837}
+];
+
+var MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+var WEEKDAYS = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+var WCODES = {
+  0:"صافي",1:"صافي تقريبًا",2:"غيوم خفيفة",3:"غيوم",45:"شبورة",48:"شبورة",
+  51:"رشّة خفيفة",53:"رشّة",55:"رشّة تقيلة",61:"مطر خفيف",63:"مطر",65:"مطر تقيل",
+  66:"مطر متجمد",67:"مطر متجمد",71:"تلج خفيف",73:"تلج",75:"تلج تقيل",77:"تلج",
+  80:"مطر متقطع",81:"مطر متقطع",82:"مطر جامد",85:"تلج متقطع",86:"تلج متقطع",
+  95:"عاصفة رعدية",96:"عاصفة رعدية",99:"عاصفة رعدية"
+};
+
+/* ---------- مساعدات ---------- */
+var AR_D = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return AR_D[+d]; }); }
+function esc(s){
+  return String(s==null?"":s).replace(/[&<>"']/g, function(c){
+    return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c];
+  });
+}
+function catById(id){ for(var i=0;i<CATS.length;i++) if(CATS[i].id===id) return CATS[i]; return null; }
+function groupOf(catId){ var c=catById(catId); return c? c.group : "top"; }
+function colorById(id){ for(var i=0;i<COLORS.length;i++) if(COLORS[i].id===id) return COLORS[i]; return null; }
+function dayKey(d){ d=d||new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function dayLabel(d){
+  d=d||new Date();
+  return WEEKDAYS[d.getDay()]+" "+ar(d.getDate())+" "+MONTHS[d.getMonth()];
+}
+function hash01(str){
+  var h=2166136261;
+  for(var i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,16777619); }
+  return ((h>>>0)%10000)/10000;
+}
+function nowMs(){ return Date.now(); }
+function toast(msg){
+  var t=document.getElementById("toast");
+  t.querySelector(".t").textContent=msg;
+  t.classList.add("show");
+  clearTimeout(toast._h);
+  toast._h=setTimeout(function(){ t.classList.remove("show"); }, 2600);
+}
+
+/* ---------- التخزين: IndexedDB ولو مش متاح localStorage ---------- */
+var Store = (function(){
+  var mode="ls", db=null, LS_ITEMS="wardrobe.items.v1", LS_SET="wardrobe.settings.v1";
+  function openIDB(){
+    return new Promise(function(res, rej){
+      if(!window.indexedDB) return rej(new Error("no idb"));
+      var req;
+      try{ req = indexedDB.open("wardrobe_db", 1); }catch(e){ return rej(e); }
+      var settled=false;
+      var timer=setTimeout(function(){ if(!settled){ settled=true; rej(new Error("timeout")); } }, 2500);
+      req.onupgradeneeded=function(){ 
+        var d=req.result;
+        if(!d.objectStoreNames.contains("items")) d.createObjectStore("items",{keyPath:"id"});
+      };
+      req.onsuccess=function(){ if(settled) return; settled=true; clearTimeout(timer); db=req.result; res(db); };
+      req.onerror=function(){ if(settled) return; settled=true; clearTimeout(timer); rej(req.error||new Error("idb")); };
+      req.onblocked=function(){ if(settled) return; settled=true; clearTimeout(timer); rej(new Error("blocked")); };
+    });
+  }
+  function tx(storeName, mode2){
+    return db.transaction(storeName, mode2).objectStore(storeName);
+  }
+  function wrap(req){
+    return new Promise(function(res, rej){
+      req.onsuccess=function(){ res(req.result); };
+      req.onerror=function(){ rej(req.error); };
+    });
+  }
+  function lsItems(){
+    try{ return JSON.parse(localStorage.getItem(LS_ITEMS)||"[]"); }catch(e){ return []; }
+  }
+  function lsSave(items){
+    localStorage.setItem(LS_ITEMS, JSON.stringify(items));
+  }
+  return {
+    init: function(){
+      return openIDB().then(function(){ mode="idb"; }).catch(function(){ mode="ls"; });
+    },
+    mode: function(){ return mode; },
+    all: function(){
+      if(mode==="idb"){
+        return wrap(tx("items","readonly").getAll()).then(function(r){ return r||[]; })
+          .catch(function(){ return lsItems(); });
+      }
+      return Promise.resolve(lsItems());
+    },
+    put: function(item){
+      if(mode==="idb"){
+        return wrap(tx("items","readwrite").put(item)).catch(function(e){
+          // لو المساحة خلصت في IDB، بنقول للمستخدم
+          throw e;
+        });
+      }
+      var items=lsItems();
+      var i=items.findIndex(function(x){ return x.id===item.id; });
+      if(i>=0) items[i]=item; else items.push(item);
+      lsSave(items);
+      return Promise.resolve();
+    },
+    remove: function(id){
+      if(mode==="idb"){
+        return wrap(tx("items","readwrite").delete(id)).catch(function(){});
+      }
+      lsSave(lsItems().filter(function(x){ return x.id!==id; }));
+      return Promise.resolve();
+    },
+    clear: function(){
+      if(mode==="idb"){
+        return wrap(tx("items","readwrite").clear()).catch(function(){});
+      }
+      localStorage.removeItem(LS_ITEMS);
+      return Promise.resolve();
+    },
+    getSettings: function(){
+      try{ return JSON.parse(localStorage.getItem(LS_SET)||"null"); }catch(e){ return null; }
+    },
+    saveSettings: function(s){
+      try{ localStorage.setItem(LS_SET, JSON.stringify(s)); }catch(e){}
+    }
+  };
+})();
+
+/* ---------- الحالة ---------- */
+var S = {
+  items: [], settings: {}, route: "today",
+  weather: null, wstate: "idle", wmsg: "",
+  nonce: 0, avoid: null, draft: {photo:null, cat:null, color:null, warmth:null},
+  suggestion: null, card: null, cardBusy: false
+};
+
+function defaultSettings(){
+  return {city:"الخصوص", manualTemp:null, lastWeather:null, createdAt: nowMs()};
+}
+function cityObj(name){
+  for(var i=0;i<CITIES.length;i++) if(CITIES[i].name===name) return CITIES[i];
+  return CITIES[0];
+}
+function saveSettings(){ Store.saveSettings(S.settings); }
+
+/* ---------- حرارة الجو ---------- */
+function loadWeather(force){
+  var c = cityObj(S.settings.city);
+  S.wstate = "loading"; S.wmsg = "";
+  if(S.route==="today") render();
+
+  var ctrl = null, timer = null;
+  try{ ctrl = new AbortController(); }catch(e){}
+  var url = "https://api.open-meteo.com/v1/forecast?latitude="+c.lat+"&longitude="+c.lon+
+            "&current=temperature_2m,apparent_temperature,weather_code"+
+            "&daily=temperature_2m_max,temperature_2m_min&timezone=Africa%2FCairo&forecast_days=1";
+
+  var p;
+  try{
+    p = fetch(url, ctrl? {signal: ctrl.signal, cache:"no-store"} : {cache:"no-store"});
+  }catch(e){
+    return weatherFailed("مش عارف أوصل للنت");
+  }
+  timer = setTimeout(function(){ try{ ctrl.abort(); }catch(e){} }, 9000);
+
+  p.then(function(r){ return r.json(); }).then(function(j){
+    clearTimeout(timer);
+    if(!j || !j.current || typeof j.current.temperature_2m !== "number") throw new Error("bad data");
+    var w = {
+      temp: Math.round(j.current.temperature_2m),
+      feels: Math.round(j.current.apparent_temperature),
+      code: j.current.weather_code,
+      min: Math.round(j.daily.temperature_2m_min[0]),
+      max: Math.round(j.daily.temperature_2m_max[0]),
+      city: c.name, at: nowMs(), manual: false
+    };
+    S.weather = w; S.wstate = "ok";
+    S.settings.lastWeather = w; saveSettings();
+    render();
+  }).catch(function(err){
+    clearTimeout(timer);
+    weatherFailed(err && err.name==="AbortError" ? "النت بطيء" : "مش عارف أجيب حرارة الجو");
+  });
+}
+function weatherFailed(msg){
+  S.wmsg = msg || "مش عارف أجيب حرارة الجو";
+  var lw = S.settings.lastWeather;
+  if(lw && dayKey(new Date(lw.at)) === dayKey()){
+    S.weather = lw; S.wstate = "stale";
+  } else {
+    S.weather = null; S.wstate = "error";
+  }
+  render();
+}
+
+/* ---------- قواعد التناسق ---------- */
+function bandFor(t){
+  if(t >= 30) return {id:"hot",      label:"حر",    top:[1,1], bottom:[1,2], outer:null};
+  if(t >= 25) return {id:"warm",     label:"دافي",  top:[1,2], bottom:[1,2], outer:null};
+  if(t >= 19) return {id:"mild",     label:"لطيف",  top:[2,2], bottom:[2,2], outer:[1,1]};
+  if(t >= 13) return {id:"cold",     label:"بارد",  top:[2,3], bottom:[2,3], outer:[1,2]};
+  return         {id:"freezing", label:"برد",  top:[3,3], bottom:[3,3], outer:[2,3]};
+}
+function pairScore(c1, c2){
+  var a = colorById(c1), b = colorById(c2);
+  if(!a || !b) return 0;
+  if(a.neutral && b.neutral) return 14;
+  if(a.neutral || b.neutral) return 12;
+  var d = Math.abs(a.hue - b.hue), dd = Math.min(d, 360 - d);
+  if(dd <= 30) return 10;
+  if(dd <= 48) return 5;
+  if(dd >= 150) return 7;
+  return -22;
+}
+function fitScore(w, range){
+  if(!range) return 0;
+  if(w >= range[0] && w <= range[1]) return 10;
+  var d = w < range[0] ? range[0] - w : w - range[1];
+  return -18 * d;
+}
+function wornScore(item){
+  var w = item.worn || [];
+  var today = dayKey(), yk = dayKey(new Date(nowMs() - 86400000));
+  var t = false, y = false;
+  for(var i=0;i<w.length;i++){
+    var k = dayKey(new Date(w[i]));
+    if(k === today) t = true;
+    if(k === yk) y = true;
+  }
+  return (t ? -25 : 0) + (y ? -6 : 0);
+}
+function groupItems(){
+  var g = {top:[], outer:[], bottom:[], shoes:[]};
+  S.items.forEach(function(it){
+    var gr = groupOf(it.cat);
+    if(g[gr]) g[gr].push(it);
+  });
+  return g;
+}
+function buildSuggestion(temp, nonce, avoid){
+  var band = bandFor(temp);
+  var g = groupItems();
+  var res = {band: band, missing: [], warnings: [], outfit: null, reasons: [], temp: temp};
+  if(!g.top.length) res.missing.push("top");
+  if(!g.bottom.length) res.missing.push("bottom");
+  if(res.missing.length) return res;
+
+  var shoeList = g.shoes.length ? g.shoes : [null];
+  var outerList = band.outer ? (g.outer.length ? g.outer : [null]) : [null];
+  var best = null;
+
+  g.top.forEach(function(t){
+    g.bottom.forEach(function(b){
+      shoeList.forEach(function(s){
+        outerList.forEach(function(o){
+          var sc = 0;
+          sc += pairScore(t.color, b.color);
+          if(s) sc += pairScore(b.color, s.color) * 0.55 + pairScore(t.color, s.color) * 0.35;
+          if(o) sc += pairScore(o.color, t.color) * 0.5 + pairScore(o.color, b.color) * 0.4;
+          sc += fitScore(t.warmth, band.top) + fitScore(b.warmth, band.bottom);
+          if(o) sc += fitScore(o.warmth, band.outer);
+          if(band.id === "hot"){ sc += (b.cat === "shorts" ? 9 : (b.warmth === 3 ? -12 : 0)); }
+          if(band.id === "cold" || band.id === "freezing"){ if(b.cat === "shorts") sc -= 30; }
+          if(band.outer && !o) sc -= 12;
+          sc += wornScore(t) + wornScore(b) + (s ? wornScore(s) : 0) + (o ? wornScore(o) : 0);
+          if(avoid && avoid.length){
+            [t, b, s, o].forEach(function(x){ if(x && avoid.indexOf(x.id) >= 0) sc -= 40; });
+          }
+          sc += hash01(nonce + "|" + t.id + "|" + b.id + "|" + (s ? s.id : "-") + "|" + (o ? o.id : "-")) * 3;
+          if(!best || sc > best.score) best = {score: sc, top: t, bottom: b, shoes: s, outer: o};
+        });
+      });
+    });
+  });
+
+  res.outfit = best;
+  res.reasons = buildReasons(best, band, temp);
+
+  if(!g.shoes.length) res.warnings.push("مفيش حذاء في الدولاب، فالطقم من غير حذاء.");
+  if(band.outer && !g.outer.length) res.warnings.push("الجو محتاج جاكيت، ومفيش جاكيت مضاف في الدولاب.");
+  var offTop = fitScore(best.top.warmth, band.top) < 10;
+  var offBottom = fitScore(best.bottom.warmth, band.bottom) < 10;
+  if(offTop || offBottom) res.warnings.push("مفيش قطعة بالدفا اللي يظبط على الجو ده، فاخترت أقرب حاجة عندك.");
+  return res;
+}
+function buildReasons(best, band, temp){
+  var r = [];
+  var t = colorById(best.top.color), b = colorById(best.bottom.color);
+  if(t && b){
+    if(t.neutral && b.neutral) r.push("اللونين محايدين، فبيمشوا مع بعض ومع أي لون تاني.");
+    else if(t.neutral) r.push("اللون ال" + t.name + " محايد، فبيناسب أي لون تحته.");
+    else if(b.neutral) r.push("اللون ال" + b.name + " محايد، فمش بيتخانق مع ال" + t.name + ".");
+    else {
+      var d = Math.abs(t.hue - b.hue), dd = Math.min(d, 360 - d);
+      if(dd <= 30) r.push("اللونين قريبين من بعض، فالطقم هادي ومتناسق.");
+      else if(dd >= 150) r.push("اللونين متقابلين في دايرة الألوان، فالطقم فيه لمسة واضحة.");
+      else r.push("اللونين مختلفين بس بيمشوا مع بعض.");
+    }
+  }
+  r.push("الجو " + band.label + "، حوالي " + ar(Math.round(temp)) + " درجة، فاخترت " +
+         WARMTH[best.top.warmth] + " من فوق و" + WARMTH[best.bottom.warmth] + " من تحت.");
+  if(best.outer) r.push("وحطيت جاكيت " + WARMTH[best.outer.warmth] + " عشان الجو.");
+  return r;
+}
+
+/* ---------- واجهة ---------- */
+var ICONS = {
+  today:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>',
+  wardrobe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="3.6" width="17.2" height="16.8" rx="2.4"/><path d="M12 3.6v16.8M9.4 9.2v2.6M14.6 9.2v2.6"/></svg>',
+  add:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 5.2v13.6M5.2 12h13.6"/></svg>',
+  settings:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 13.9a7.8 7.8 0 0 0 0-3.8l1.7-1.3-1.9-3.3-2 .8a7.8 7.8 0 0 0-3.3-1.9L13.5 2.5h-3l-.4 1.9a7.8 7.8 0 0 0-3.3 1.9l-2-.8L2.9 8.8l1.7 1.3a7.8 7.8 0 0 0 0 3.8l-1.7 1.3 1.9 3.3 2-.8a7.8 7.8 0 0 0 3.3 1.9l.4 1.9h3l.4-1.9a7.8 7.8 0 0 0 3.3-1.9l2 .8 1.9-3.3z"/></svg>',
+  camera:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.4h3l1.5-2.2h7L17 8.4h3a1.6 1.6 0 0 1 1.6 1.6v7.4A1.6 1.6 0 0 1 20 19H4a1.6 1.6 0 0 1-1.6-1.6V10A1.6 1.6 0 0 1 4 8.4z"/><circle cx="12" cy="13.6" r="3.4"/></svg>',
+  image:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="4.4" width="17.6" height="15.2" rx="2.2"/><circle cx="8.6" cy="9.6" r="1.6"/><path d="M3.6 17.4l4.8-4.4 3.6 3.2 3-2.6 5 4.2"/></svg>',
+  refresh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20.4 4.2v4.4h-4.4"/></svg>',
+  card:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="4.4" width="17.6" height="15.2" rx="2.4"/><path d="M7.4 15.6l3.2-3.6 2.6 2.6 2-2 3.4 3"/><circle cx="8.4" cy="9" r="1.3"/></svg>',
+  shirt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7.4a2.1 2.1 0 1 1 1.9-3"/><path d="M12 7.4 3.4 13.3a1.5 1.5 0 0 0 .85 2.75h15.5a1.5 1.5 0 0 0 .85-2.75z"/></svg>',
+  basket:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 9.4h17.2l-1.6 9.2a2 2 0 0 1-2 1.6H7a2 2 0 0 1-2-1.6z"/><path d="M8.4 9.4 12 4.2l3.6 5.2M9.6 13v3.6M14.4 13v3.6"/></svg>'
+};
+
+function renderTabs(){
+  var tabs = [["today","النهارده"],["wardrobe","الدولاب"],["add","إضافة"],["settings","إعدادات"]];
+  var h = "";
+  tabs.forEach(function(t){
+    h += '<button data-act="tab" data-tab="'+t[0]+'" class="'+(S.route===t[0]?"on":"")+'" aria-label="'+t[1]+'">'+
+         ICONS[t[0]]+'<span>'+t[1]+'</span></button>';
+  });
+  document.getElementById("tabsInner").innerHTML = h;
+}
+
+function render(){
+  renderTabs();
+  document.getElementById("dayline").textContent = dayLabel();
+  var v = document.getElementById("view");
+  if(S.route === "today") v.innerHTML = viewToday();
+  else if(S.route === "wardrobe") v.innerHTML = viewWardrobe();
+  else if(S.route === "add") v.innerHTML = viewAdd();
+  else v.innerHTML = viewSettings();
+  v.scrollTop = 0;
+}
+
+/* --- النهارده --- */
+function viewToday(){
+  var h = weatherCard();
+  if(!S.items.length) return h + emptyWardrobe();
+  if(!S.weather) return h + needTemp();
+  var sug = buildSuggestion(S.weather.temp, S.nonce, S.avoid);
+  S.suggestion = sug;
+  if(sug.missing.length) return h + missingCard(sug);
+  return h + outfitCard(sug);
+}
+
+function weatherCard(){
+  var w = S.weather;
+  if(!w && S.wstate === "loading"){
+    return '<div class="weather"><div class="spread"><div class="loc">حرارة الجو</div>'+
+      '<button class="btn icon" data-act="retry-weather" aria-label="تحديث">'+ICONS.refresh+'</button></div>'+
+      '<div class="temp">…</div><div class="feel">بجيب حرارة الجو دلوقتي</div></div>';
+  }
+  if(!w){
+    return '<div class="weather"><div class="spread"><div class="loc">حرارة الجو</div>'+
+      '<button class="btn icon" data-act="retry-weather" aria-label="تحديث">'+ICONS.refresh+'</button></div>'+
+      '<div class="temp">—</div><div class="feel">'+esc(S.wmsg || "مش عارف أجيب حرارة الجو")+'</div>'+
+      '<div style="margin-top:12px"><button class="btn ghost small" data-act="manual-open" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff">أكتب الحرارة بنفسي</button></div>'+
+      '</div>';
+  }
+  var desc = WCODES[w.code] || "";
+  var line = w.city + (desc ? " · " + desc : "");
+  var stale = (S.wstate === "stale");
+  var band = bandFor(w.temp);
+  return '<div class="weather">'+
+    '<div class="spread"><div><div class="loc">'+esc(line)+'</div>'+
+      '<div class="temp">'+ar(w.temp)+'<span class="unit">درجة</span></div>'+
+      '<div class="feel">حاسس إنها '+ar(w.feels)+' · النهارده من '+ar(w.min)+' لـ '+ar(w.max)+'</div></div>'+
+      '<button class="btn icon" data-act="retry-weather" aria-label="تحديث">'+ICONS.refresh+'</button></div>'+
+    '<div class="row" style="margin-top:12px;gap:8px;flex-wrap:wrap">'+
+      '<span class="band">الجو '+band.label+'</span>'+
+      (w.manual ? '<span class="band">حرارة كتبتها بنفسك</span>' : '')+
+      (stale ? '<span class="band">آخر قراءة، يمكن تكون قديمة</span>' : '')+
+    '</div></div>';
+}
+
+function emptyWardrobe(){
+  return '<div class="card empty"><div class="big">'+ICONS.shirt+'</div>'+
+    '<h2>الدولاب فاضي لسه</h2>'+
+    '<p class="hint" style="margin:8px 0 16px">صوّر كل قطعة مرة واحدة، قول نوعها ولونها ودفاها، وبعد كده كل يوم الصبح هتلاقي طقم كامل من هدومك انت.</p>'+
+    '<button class="btn" data-act="go-add">ضيف أول قطعة</button></div>'+
+    '<div class="card"><h2>بيمشي إزاي</h2><div class="stack" style="margin-top:10px">'+
+      '<div class="step"><span class="num">١</span><span>صوّر القطعة من الكاميرا أو من صور تليفونك.</span></div>'+
+      '<div class="step"><span class="num">٢</span><span>اختار النوع واللون ودفا القطعة بضغطة.</span></div>'+
+      '<div class="step"><span class="num">٣</span><span>كل يوم هتلاقي طقم كامل متناسق على حرارة الجو.</span></div>'+
+      '<div class="note">الصور بتتحفظ على تليفونك بس، مفيش حساب ومفيش رفع على النت.</div>'+
+    '</div></div>';
+}
+
+function needTemp(){
+  return '<div class="card"><h2>محتاج أعرف حرارة الجو</h2>'+
+    '<p class="hint" style="margin:8px 0 14px">مش عارف أوصل لحرارة الجو دلوقتي. اكتبها بنفسك وأنا هختار الطقم على أساسها.</p>'+
+    '<button class="btn" data-act="manual-open">أكتب الحرارة</button>'+
+    '<button class="btn ghost" data-act="retry-weather" style="margin-top:10px">جرّب النت تاني</button></div>';
+}
+
+function missingCard(sug){
+  var names = sug.missing.map(function(g){ return GROUPS[g]; }).join(" و");
+  return '<div class="card"><h2>ناقصني حاجة عشان أكمّل الطقم</h2>'+
+    '<p class="hint" style="margin:8px 0 14px">عشان أقدر ألبسك طقم كامل، محتاج على الأقل حاجة من فوق وحاجة من تحت. ناقصك: '+esc(names)+'.</p>'+
+    '<button class="btn" data-act="go-add">ضيف القطعة الناقصة</button></div>';
+}
+
+function pieceRow(label, item){
+  if(!item) return "";
+  var c = colorById(item.color);
+  return '<div class="piece">'+
+    '<img src="'+item.photo+'" alt="'+esc(catById(item.cat).name)+' '+esc(c?c.name:"")+'">'+
+    '<div class="meta"><span class="k">'+label+'</span>'+
+    '<span class="v"><span class="dot" style="background:'+(c?c.hex:"#ccc")+'"></span>'+esc(catById(item.cat).name)+' '+esc(c?c.name:"")+'</span>'+
+    '<span class="k">دفا '+WARMTH[item.warmth]+'</span></div></div>';
+}
+
+function outfitCard(sug){
+  var o = sug.outfit, band = sug.band;
+  var h = '<div class="card"><div class="spread"><h2>اقتراح النهارده</h2><span class="chip" style="cursor:default">'+band.label+'</span></div>'+
+    '<div class="stack" style="margin-top:12px">'+
+    pieceRow("من فوق", o.top) +
+    (o.outer ? pieceRow("طبقة خارجية", o.outer) : "") +
+    pieceRow("من تحت", o.bottom) +
+    (o.shoes ? pieceRow("حذاء", o.shoes) : "") +
+    '</div>';
+  if(sug.warnings.length){
+    h += '<div class="warnbox" style="margin-top:12px">'+sug.warnings.map(esc).join("<br>")+'</div>';
+  }
+  h += '<div style="margin-top:14px"><button class="btn" data-act="wore">لبسته النهارده</button></div>'+
+    '<div class="row" style="margin-top:10px;gap:10px">'+
+      '<button class="btn ghost small" data-act="another" style="flex:1">اقتراح تاني</button>'+
+      '<button class="btn soft small" data-act="card" style="flex:1">كارت الطقم</button>'+
+    '</div>'+
+    '<details style="margin-top:14px"><summary class="note" style="cursor:pointer;font-weight:700">ليه الاقتراح ده؟</summary>'+
+    '<div class="stack" style="margin-top:8px">'+sug.reasons.map(function(r){ return '<div class="note">'+esc(r)+'</div>'; }).join("")+'</div></details>'+
+    '</div>';
+  return h;
+}
+
+/* --- الدولاب --- */
+function viewWardrobe(){
+  if(!S.items.length){
+    return '<div class="card empty"><div class="big">'+ICONS.basket+'</div><h2>مفيش قطع لسه</h2>'+
+      '<p class="hint" style="margin:8px 0 16px">ابدأ بقطعة واحدة. صوّرها، اختار نوعها ولونها ودفاها، وهتلاقيها هنا.</p>'+
+      '<button class="btn" data-act="go-add">ضيف قطعة</button></div>';
+  }
+  var g = groupItems();
+  var h = '<div class="card" style="padding:14px 16px"><div class="spread">'+
+    '<div><b style="font-size:17px">'+ar(S.items.length)+' قطعة</b><div class="note">كل اللي صورته لحد دلوقتي</div></div>'+
+    '<button class="btn soft small" data-act="go-add" style="width:auto;padding:0 16px">+ ضيف</button></div></div>';
+  GROUP_ORDER.forEach(function(gr){
+    if(!g[gr].length) return;
+    h += '<div class="section-label">'+GROUPS[gr]+' · '+ar(g[gr].length)+'</div><div class="grid">';
+    g[gr].forEach(function(it){
+      var c = colorById(it.color);
+      h += '<button class="tile" data-act="open-item" data-id="'+it.id+'">'+
+        '<img src="'+it.photo+'" alt="'+esc(catById(it.cat).name)+'">'+
+        '<div class="cap"><b><span class="dot" style="background:'+(c?c.hex:"#ccc")+'"></span>'+esc(catById(it.cat).name)+'</b>'+
+        '<span>'+esc(c?c.name:"")+' · '+WARMTH[it.warmth]+'</span></div></button>';
+    });
+    h += '</div>';
+  });
+  return h;
+}
+
+/* --- إضافة قطعة --- */
+function viewAdd(){
+  var d = S.draft;
+  var h = '<div class="card"><div class="spread"><h2>قطعة جديدة</h2>'+
+    (d.photo || d.cat || d.color || d.warmth ? '<button class="btn ghost small" data-act="reset-draft" style="width:auto;padding:0 12px;min-height:38px;font-size:13px">ابدأ من جديد</button>' : '')+
+    '</div><div class="hint" style="margin-top:2px">صورة واحدة، وتلات اختيارات، وخلاص.</div>';
+
+  if(d.photo){
+    h += '<div class="preview" style="margin-top:12px"><img src="'+d.photo+'" alt="صورة القطعة">'+
+      '<button class="btn ghost small change" data-act="pick-photo-lib" style="width:auto;padding:0 14px;background:rgba(255,255,255,.94)">غيّر الصورة</button></div>';
+  } else {
+    h += '<div class="photo-box" style="margin-top:12px">'+ICONS.camera+
+      '<div class="ph">صوّر القطعة، أو اختارها من صور تليفونك</div>'+
+      '<div class="row" style="gap:10px;width:100%">'+
+      '<button class="btn small" data-act="pick-photo-cam" style="flex:1">كاميرا</button>'+
+      '<button class="btn ghost small" data-act="pick-photo-lib" style="flex:1">من الصور</button></div></div>';
+  }
+  h += '</div>';
+
+  h += '<div class="card"><span class="field-label">النوع</span><div class="chips">';
+  CATS.forEach(function(c){
+    h += '<button class="chip '+(d.cat===c.id?"on":"")+'" data-act="pick-cat" data-cat="'+c.id+'">'+c.name+'</button>';
+  });
+  h += '</div></div>';
+
+  h += '<div class="card"><span class="field-label">اللون</span><div class="swatches">';
+  COLORS.forEach(function(c){
+    h += '<div><button class="sw '+(d.color===c.id?"on":"")+'" style="background:'+c.hex+'" data-act="pick-color" data-color="'+c.id+'" aria-label="'+esc(c.name)+'"></button>'+
+      '<div class="sw-name">'+esc(c.name)+'</div></div>';
+  });
+  h += '</div></div>';
+
+  h += '<div class="card"><span class="field-label">دفا القطعة</span><div class="chips">'+
+    '<button class="chip '+(d.warmth===1?"on":"")+'" data-act="pick-warmth" data-warmth="1">خفيف · صيف</button>'+
+    '<button class="chip '+(d.warmth===2?"on":"")+'" data-act="pick-warmth" data-warmth="2">متوسط</button>'+
+    '<button class="chip '+(d.warmth===3?"on":"")+'" data-act="pick-warmth" data-warmth="3">تقيل · شتا</button>'+
+    '</div></div>';
+
+  var ready = !!(d.photo && d.cat && d.color && d.warmth);
+  h += '<div><button class="btn" data-act="save-item" '+(ready?"":"disabled")+'>احفظ القطعة في الدولاب</button>'+
+    '<div class="note" style="margin-top:10px;text-align:center">الصورة بتتحفظ على تليفونك بس، مش بتطلع على النت.</div></div>';
+
+  h += '<input type="file" id="fileCam" accept="image/*" capture="environment" class="hidden">'+
+       '<input type="file" id="fileLib" accept="image/*" class="hidden">';
+  return h;
+}
+
+/* --- إعدادات --- */
+function viewSettings(){
+  var h = '';
+  h += '<div class="card"><h2>المدينة</h2><div class="hint" style="margin-top:2px">بجيب حرارة الجو من أقرب نقطة للمدينة اللي تختارها.</div><div style="margin-top:6px">';
+  CITIES.forEach(function(c){
+    h += '<div class="list-row" data-act="pick-city" data-city="'+esc(c.name)+'" style="cursor:pointer">'+
+      '<span>'+esc(c.name)+'</span><span class="radio '+(S.settings.city===c.name?"on":"")+'"></span></div>';
+  });
+  h += '</div></div>';
+
+  var mt = S.settings.manualTemp;
+  h += '<div class="card"><h2>حرارة الجو</h2>'+
+    '<div class="hint" style="margin-top:4px">'+(mt!=null
+      ? "دلوقتي شغال على حرارة كتبتها بنفسك: "+ar(mt)+" درجة."
+      : "دلوقتي بيجيب الحرارة من أوبن ميتيو.")+'</div>'+
+    '<button class="btn ghost small" data-act="manual-open" style="margin-top:12px">'+(mt!=null?"غيّر الحرارة اليدوية":"اكتب الحرارة بنفسي")+'</button>'+
+    (mt!=null ? '<button class="btn ghost small" data-act="clear-manual" style="margin-top:8px">رجّع الحرارة من النت</button>' : '')+
+    '</div>';
+
+  h += '<div class="card"><h2>البيانات</h2>'+
+    '<div class="list-row"><span>عدد القطع</span><b>'+ar(S.items.length)+'</b></div>'+
+    '<div class="list-row"><span>مكان التخزين</span><b>'+(Store.mode()==="idb"?"ذاكرة المتصفح":"ذاكرة محلية")+'</b></div>'+
+    '<div class="hint" style="margin-top:10px">الصور والبيانات محفوظة في المتصفح على تليفونك، مش على سيرفر. لو مسحت بيانات المتصفح أو مسحت التطبيق من المتصفح، الهدوم هتتمسح معاهم.</div>'+
+    '<div class="row" style="gap:10px;margin-top:12px">'+
+      '<button class="btn ghost small" data-act="export-data" style="flex:1">صدّر نسخة</button>'+
+      '<button class="btn ghost small" data-act="import-data" style="flex:1">استورد نسخة</button>'+
+    '</div>'+
+    '<button class="btn danger small" data-act="clear-all" style="margin-top:10px">امسح كل البيانات</button>'+
+    '<input type="file" id="fileImport" accept="application/json,.json" class="hidden">'+
+    '</div>';
+
+  h += '<div class="card"><h2>عن التطبيق</h2><div class="stack" style="margin-top:8px">'+
+    '<div class="note">بيشتغل على تليفونك من غير حساب ومن غير اشتراك.</div>'+
+    '<div class="note">الاقتراح مبني على لون كل قطعة ودفاها وحرارة اليوم. مش بيقترح غير اللي انت ضفته.</div>'+
+    '<div class="note">حرارة الجو من خدمة أوبن ميتيو المجانية. من غير نت، اكتب الحرارة بنفسك.</div>'+
+    '<div class="note">لو حابب تحفظه على الشاشة الرئيسية: من قائمة كروم اختار «إضافة إلى الشاشة الرئيسية».</div>'+
+    '</div></div>';
+  return h;
+}
+
+/* ---------- الشيت والكلام ---------- */
+function showSheet(html){
+  var s = document.getElementById("sheet");
+  document.getElementById("sheetPanel").innerHTML = '<div class="grab"></div>' + html;
+  s.classList.add("open");
+}
+function closeSheet(){
+  document.getElementById("sheet").classList.remove("open");
+}
+
+/* ---------- الصور ---------- */
+function readImage(file){
+  return new Promise(function(res, rej){
+    if(!file) return rej(new Error("nofile"));
+    if(file.type && !/^image\//.test(file.type)) return rej(new Error("notimage"));
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function(){
+      try{
+        var max = 720;
+        var w = img.naturalWidth, h = img.naturalHeight;
+        if(!w || !h) throw new Error("empty");
+        var sc = Math.min(1, max / Math.max(w, h));
+        var cw = Math.max(1, Math.round(w * sc)), ch = Math.max(1, Math.round(h * sc));
+        var c = document.createElement("canvas");
+        c.width = cw; c.height = ch;
+        var ctx = c.getContext("2d");
+        ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, cw, ch);
+        ctx.drawImage(img, 0, 0, cw, ch);
+        var out = c.toDataURL("image/jpeg", 0.68);
+        URL.revokeObjectURL(url);
+        res(out);
+      }catch(e){ URL.revokeObjectURL(url); rej(e); }
+    };
+    img.onerror = function(){ URL.revokeObjectURL(url); rej(new Error("decode")); };
+    img.src = url;
+  });
+}
+
+function handlePhoto(file){
+  readImage(file).then(function(dataUrl){
+    S.draft.photo = dataUrl;
+    render();
+    toast("الصورة جاهزة، كمّل الاختيارات");
+  }).catch(function(){
+    toast("الصورة دي مش بتتفتح، جرّب صورة تانية");
+  });
+}
+
+/* ---------- حفظ ومسح ---------- */
+function saveItem(){
+  var d = S.draft;
+  if(!(d.photo && d.cat && d.color && d.warmth)) return toast("كمّل الاختيارات الأول");
+  var it = {
+    id: "it_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+    cat: d.cat, color: d.color, warmth: d.warmth,
+    photo: d.photo, created: nowMs(), worn: []
+  };
+  Store.put(it).then(function(){
+    S.items.unshift(it);
+    S.draft = {photo:null, cat:null, color:null, warmth:null};
+    S.route = "wardrobe";
+    location.hash = "#/wardrobe";
+    render();
+    toast("القطعة اتحفظت في الدولاب");
+  }).catch(function(){
+    toast("مساحة التخزين مش كفاية. امسح كام قطعة وجرّب تاني.");
+  });
+}
+
+function openItemSheet(id){
+  var it = null;
+  for(var i=0;i<S.items.length;i++) if(S.items[i].id === id) it = S.items[i];
+  if(!it) return;
+  var c = colorById(it.color), cat = catById(it.cat);
+  var worn = (it.worn || []).length;
+  showSheet(
+    '<img class="full" src="'+it.photo+'" alt="'+esc(cat.name)+'">'+
+    '<h2 style="font-size:19px;font-weight:700;margin-top:14px"><span class="dot" style="background:'+(c?c.hex:"#ccc")+'"></span>'+esc(cat.name)+' '+esc(c?c.name:"")+'</h2>'+
+    '<div class="note" style="margin-top:6px">دفا '+WARMTH[it.warmth]+' · اتلبست '+ar(worn)+' مرة</div>'+
+    '<div class="stack" style="margin-top:16px">'+
+    '<button class="btn ghost small" data-act="close-sheet">اقفل</button>'+
+    '<button class="btn danger small" data-act="ask-del" data-id="'+it.id+'">امسح القطعة</button>'+
+    '</div>'
+  );
+}
+function confirmDelete(id){
+  showSheet(
+    '<h2 style="font-size:19px;font-weight:700">تمسح القطعة دي؟</h2>'+
+    '<p class="note" style="margin-top:8px">هتخرج من الدولاب ومن الاقتراحات، ومش هترجع تاني.</p>'+
+    '<div class="stack" style="margin-top:16px">'+
+    '<button class="btn danger small" data-act="del-item" data-id="'+id+'">أيوه، امسحها</button>'+
+    '<button class="btn ghost small" data-act="close-sheet">لا، سيبها</button>'+
+    '</div>'
+  );
+}
+function deleteItem(id){
+  Store.remove(id).then(function(){
+    S.items = S.items.filter(function(x){ return x.id !== id; });
+    closeSheet();
+    render();
+    toast("القطعة اتشالت");
+  });
+}
+
+/* ---------- الحرارة اليدوية ---------- */
+function openManualSheet(){
+  var cur = S.settings.manualTemp;
+  showSheet(
+    '<h2 style="font-size:19px;font-weight:700">حرارة الجو النهارده</h2>'+
+    '<p class="note" style="margin-top:6px">اكتب الحرارة اللي حاسس بيها بره، وأنا هختار الطقم على أساسها.</p>'+
+    '<div style="margin-top:14px"><input type="number" id="mtInput" inputmode="numeric" min="0" max="55" step="1" placeholder="مثال: ١٦" value="'+(cur!=null?cur:"")+'"></div>'+
+    '<div class="stack" style="margin-top:14px">'+
+    '<button class="btn" data-act="set-manual-temp">استخدم الحرارة دي</button>'+
+    '<button class="btn ghost small" data-act="close-sheet">إلغاء</button>'+
+    '</div>'
+  );
+  setTimeout(function(){
+    var el = document.getElementById("mtInput");
+    if(el) el.focus();
+  }, 120);
+}
+function setManualTemp(){
+  var el = document.getElementById("mtInput");
+  if(!el) return;
+  var v = parseFloat(String(el.value).replace(/[٠-٩]/g, function(ch){ return String(AR_D.indexOf(ch)); }));
+  if(isNaN(v) || v < -5 || v > 55) return toast("اكتب رقم بين ٠ و ٥٥");
+  v = Math.round(v);
+  S.settings.manualTemp = v;
+  saveSettings();
+  S.weather = {temp:v, feels:v, min:v, max:v, code:0, city:cityObj(S.settings.city).name, at:nowMs(), manual:true};
+  S.wstate = "ok";
+  closeSheet();
+  if(S.route !== "today"){ S.route = "today"; location.hash = "#/today"; }
+  render();
+  toast("تمام، هختار على " + ar(v) + " درجة");
+}
+
+/* ---------- لبسته النهارده ---------- */
+function markWorn(){
+  var o = S.suggestion && S.suggestion.outfit;
+  if(!o) return;
+  var ts = nowMs();
+  var picks = [o.top, o.bottom, o.shoes, o.outer].filter(function(x){ return !!x; });
+  var jobs = picks.map(function(it){
+    it.worn = (it.worn || []).concat([ts]);
+    return Store.put(it);
+  });
+  Promise.all(jobs).then(function(){
+    toast("تمام، سجلت إنك لبسته النهارده");
+    S.avoid = null;
+    S.nonce++;
+    render();
+  }).catch(function(){ toast("اتسجل في الشاشة بس مش عارف أحفظه"); });
+}
+
+/* ---------- كارت الطقم ---------- */
+function loadImg(src){
+  return new Promise(function(res, rej){
+    var i = new Image();
+    i.onload = function(){ res(i); };
+    i.onerror = function(){ rej(new Error("img")); };
+    i.src = src;
+  });
+}
+function rr(ctx, x, y, w, h, r){
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+}
+function drawCover(ctx, img, x, y, w, h, r){
+  ctx.save();
+  rr(ctx, x, y, w, h, r); ctx.clip();
+  var ir = img.width / img.height, cr = w / h;
+  var sw = img.width, sh = img.height, sx = 0, sy = 0;
+  if(ir > cr){ sw = img.height * cr; sx = (img.width - sw) / 2; }
+  else { sh = img.width / cr; sy = (img.height - sh) / 2; }
+  ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+  ctx.restore();
+}
+function makeOutfitCard(sug){
+  var W = 1080, H = 1620;
+  var cv = document.createElement("canvas");
+  cv.width = W; cv.height = H;
+  var ctx = cv.getContext("2d");
+  var o = sug.outfit;
+  var pieces = [{label:"من فوق", it:o.top}];
+  if(o.outer) pieces.push({label:"طبقة خارجية", it:o.outer});
+  pieces.push({label:"من تحت", it:o.bottom});
+  if(o.shoes) pieces.push({label:"حذاء", it:o.shoes});
+  var FONT = '"Noto Kufi Arabic","Noto Naskh Arabic","Noto Sans Arabic",sans-serif';
+
+  return Promise.all(pieces.map(function(p){
+    return loadImg(p.it.photo).catch(function(){ return null; });
+  })).then(function(imgs){
+    ctx.fillStyle = "#F6F2EA"; ctx.fillRect(0, 0, W, H);
+    ctx.direction = "rtl";
+
+    ctx.textAlign = "right"; ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = "#1F1B17";
+    ctx.font = '700 62px ' + FONT;
+    ctx.fillText("اقتراح النهارده", 1000, 152);
+
+    ctx.fillStyle = "#6E675D";
+    ctx.font = '500 33px ' + FONT;
+    var city = (S.weather && S.weather.city) ? S.weather.city : S.settings.city;
+    ctx.fillText(dayLabel() + " · " + city + " · " + ar(sug.temp) + " درجة · الجو " + sug.band.label, 1000, 214);
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#2F6B5E";
+    ctx.font = '700 34px ' + FONT;
+    ctx.fillText("دولابي", 80, 152);
+
+    ctx.strokeStyle = "#E0D7C7"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(80, 262); ctx.lineTo(1000, 262); ctx.stroke();
+
+    var m = 80, gap = 28, cw = 446, chh = 550;
+    var rowY = [300, 300 + chh + gap];
+    pieces.forEach(function(p, i){
+      var col = i % 2, row = Math.floor(i / 2);
+      var x = 554 - col * (cw + gap);
+      var y = rowY[row];
+      if(pieces.length === 3 && i === 2){ x = Math.round((W - cw) / 2); }
+      ctx.fillStyle = "#FFFDF8";
+      rr(ctx, x, y, cw, chh, 36); ctx.fill();
+      ctx.strokeStyle = "#E7DFD1"; ctx.lineWidth = 2;
+      rr(ctx, x, y, cw, chh, 36); ctx.stroke();
+
+      if(imgs[i]) drawCover(ctx, imgs[i], x + 12, y + 12, cw - 24, cw - 24, 26);
+      else {
+        ctx.fillStyle = "#EFE9DE"; rr(ctx, x + 12, y + 12, cw - 24, cw - 24, 26); ctx.fill();
+        ctx.fillStyle = "#A79C8B"; ctx.font = '500 30px ' + FONT; ctx.textAlign = "center";
+        ctx.fillText("الصورة مش ظاهرة", x + cw / 2, y + cw / 2);
+      }
+      var c = colorById(p.it.color);
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#6E675D"; ctx.font = '600 27px ' + FONT;
+      ctx.fillText(p.label, x + cw - 24, y + 470);
+      ctx.fillStyle = "#1F1B17"; ctx.font = '700 38px ' + FONT;
+      ctx.fillText(catById(p.it.cat).name + " " + (c ? c.name : ""), x + cw - 24, y + 518);
+    });
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#8C8478"; ctx.font = '500 28px ' + FONT;
+    ctx.fillText("من تطبيق دولابي · " + dayLabel(), W / 2, 1530);
+
+    return cv.toDataURL("image/png");
+  });
+}
+function dataURLtoBlob(d){
+  var parts = d.split(","), mime = parts[0].match(/:(.*?);/)[1];
+  var bin = atob(parts[1]), n = bin.length, u8 = new Uint8Array(n);
+  for(var i = 0; i < n; i++) u8[i] = bin.charCodeAt(i);
+  return new Blob([u8], {type: mime});
+}
+function buildCard(){
+  if(S.cardBusy) return;
+  if(!S.suggestion || !S.suggestion.outfit) return toast("مفيش اقتراح لسه");
+  S.cardBusy = true;
+  toast("بجهّز كارت الطقم…");
+  makeOutfitCard(S.suggestion).then(function(dataUrl){
+    S.cardBusy = false;
+    S.card = dataUrl;
+    var canShare = !!(navigator.canShare && navigator.share);
+    showSheet(
+      '<h2 style="font-size:19px;font-weight:700">كارت الطقم</h2>'+
+      '<p class="note" style="margin-top:6px">تقدر تنزّله في صور تليفونك، أو تضغط عليه مطوّل وتحفظه.</p>'+
+      '<img class="full" src="'+dataUrl+'" alt="كارت الطقم" style="margin-top:12px">'+
+      '<div class="row" style="gap:10px;margin-top:14px">'+
+      '<button class="btn small" data-act="download-card" style="flex:1">نزّل الصورة</button>'+
+      (canShare ? '<button class="btn ghost small" data-act="share-card" style="flex:1">شارك</button>' : '')+
+      '</div>'+
+      '<button class="btn ghost small" data-act="close-sheet" style="margin-top:10px">اقفل</button>'
+    );
+  }).catch(function(){
+    S.cardBusy = false;
+    toast("مش عارف أجهّز الكارت، جرّب تاني");
+  });
+}
+function downloadCard(){
+  if(!S.card) return;
+  try{
+    var blob = dataURLtoBlob(S.card);
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = "wardrobe-outfit-" + dayKey() + ".png";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    toast("نزلت في التنزيلات");
+  }catch(e){ toast("التنزيل مش شغال هنا، اضغط على الصورة مطوّل واحفظها"); }
+}
+function shareCard(){
+  if(!S.card) return;
+  try{
+    var blob = dataURLtoBlob(S.card);
+    var f = new File([blob], "outfit.png", {type:"image/png"});
+    navigator.share({files:[f], title:"اقتراح النهارده"}).catch(function(){});
+  }catch(e){ toast("الشير مش متاح هنا، نزّل الصورة"); }
+}
+
+/* ---------- نسخة احتياطية ---------- */
+function exportData(){
+  try{
+    var data = {v:1, exportedAt: nowMs(), items: S.items,
+                settings:{city:S.settings.city, manualTemp:S.settings.manualTemp}};
+    var blob = new Blob([JSON.stringify(data)], {type:"application/json"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = "wardrobe-backup-" + dayKey() + ".json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    toast("النسخة نزلت في التنزيلات");
+  }catch(e){ toast("التنزيل مش شغال هنا"); }
+}
+function importData(file){
+  var fr = new FileReader();
+  fr.onload = function(){
+    var d;
+    try{ d = JSON.parse(String(fr.result)); }catch(e){ return toast("الملف ده مش نسخة احتياطية صالحة"); }
+    var arr = (d && d.items) || [];
+    if(!arr.length) return toast("مفيش قطع في الملف ده");
+    var added = 0;
+    var jobs = arr.map(function(it){
+      if(!it || !it.id || !it.photo || !it.cat || !it.color || !it.warmth) return Promise.resolve();
+      var exists = false;
+      for(var i=0;i<S.items.length;i++) if(S.items[i].id === it.id) exists = true;
+      if(exists) return Promise.resolve();
+      added++;
+      return Store.put(it).then(function(){ S.items.unshift(it); }).catch(function(){});
+    });
+    Promise.all(jobs).then(function(){
+      render();
+      toast(added ? ("اتضافت " + ar(added) + " قطعة") : "القطع دي موجودة عندك بالفعل");
+    });
+  };
+  fr.readAsText(file);
+}
+
+/* ---------- التنقل ---------- */
+function go(route){
+  if(["today","wardrobe","add","settings"].indexOf(route) < 0) route = "today";
+  S.route = route;
+  try{ location.hash = "#/" + route; }catch(e){}
+  render();
+  if(route === "today" && !S.weather && S.wstate !== "loading") loadWeather();
+}
+
+/* ---------- الأحداث ---------- */
+document.addEventListener("click", function(e){
+  var el = e.target.closest ? e.target.closest("[data-act]") : null;
+  if(!el) return;
+  var act = el.getAttribute("data-act");
+  var id = el.getAttribute("data-id");
+
+  if(act === "tab"){ go(el.getAttribute("data-tab")); }
+  else if(act === "go-add"){ S.draft = S.draft || {}; go("add"); }
+  else if(act === "retry-weather"){ loadWeather(true); }
+  else if(act === "manual-open"){ openManualSheet(); }
+  else if(act === "set-manual-temp"){ setManualTemp(); }
+  else if(act === "clear-manual"){
+    S.settings.manualTemp = null; saveSettings();
+    S.weather = null; S.wstate = "idle";
+    loadWeather(true);
+    toast("رجعنا نجيب الحرارة من النت");
+  }
+  else if(act === "pick-photo-cam"){ var ic = document.getElementById("fileCam"); if(ic) ic.click(); }
+  else if(act === "pick-photo-lib"){ var il = document.getElementById("fileLib"); if(il) il.click(); }
+  else if(act === "pick-cat"){ S.draft.cat = el.getAttribute("data-cat"); render(); }
+  else if(act === "pick-color"){ S.draft.color = el.getAttribute("data-color"); render(); }
+  else if(act === "pick-warmth"){ S.draft.warmth = parseInt(el.getAttribute("data-warmth"), 10); render(); }
+  else if(act === "reset-draft"){ S.draft = {photo:null, cat:null, color:null, warmth:null}; render(); }
+  else if(act === "save-item"){ saveItem(); }
+  else if(act === "open-item"){ openItemSheet(id); }
+  else if(act === "ask-del"){ confirmDelete(id); }
+  else if(act === "del-item"){ deleteItem(id); }
+  else if(act === "another"){
+    var cur = S.suggestion && S.suggestion.outfit;
+    var prev = cur ? [cur.top.id, cur.bottom.id, cur.shoes && cur.shoes.id, cur.outer && cur.outer.id].filter(function(x){ return !!x; }) : [];
+    S.avoid = prev;
+    S.nonce++;
+    render();
+    var nu = S.suggestion && S.suggestion.outfit;
+    if(nu){
+      var nuIds = [nu.top.id, nu.bottom.id, nu.shoes && nu.shoes.id, nu.outer && nu.outer.id].filter(function(x){ return !!x; });
+      toast(nuIds.join(",") === prev.join(",") ? "مفيش طقم تاني بيكمّل من اللي عندك، ضيف قطعة أو اتنين" : "ده اقتراح تاني");
+    }
+  }
+  else if(act === "wore"){ markWorn(); }
+  else if(act === "card"){ buildCard(); }
+  else if(act === "download-card"){ downloadCard(); }
+  else if(act === "share-card"){ shareCard(); }
+  else if(act === "close-sheet"){ closeSheet(); }
+  else if(act === "pick-city"){
+    S.settings.city = el.getAttribute("data-city");
+    saveSettings();
+    if(S.settings.manualTemp != null){
+      S.weather.city = S.settings.city;
+      render();
+    } else {
+      S.weather = null; S.wstate = "idle";
+      render();
+      loadWeather(true);
+    }
+    toast("المدينة: " + S.settings.city);
+  }
+  else if(act === "export-data"){ exportData(); }
+  else if(act === "import-data"){ var fi = document.getElementById("fileImport"); if(fi) fi.click(); }
+  else if(act === "clear-all"){
+    showSheet(
+      '<h2 style="font-size:19px;font-weight:700">تمسح كل حاجة؟</h2>'+
+      '<p class="note" style="margin-top:8px">كل القطع وصورها هتتشال من الدولاب، ومش هترجع تاني.</p>'+
+      '<div class="stack" style="margin-top:16px">'+
+      '<button class="btn danger small" data-act="do-clear-all">أيوه، امسح كل حاجة</button>'+
+      '<button class="btn ghost small" data-act="close-sheet">لا، سيبها</button>'+
+      '</div>'
+    );
+  }
+  else if(act === "do-clear-all"){
+    Store.clear().then(function(){
+      S.items = [];
+      closeSheet();
+      render();
+      toast("الدولاب فضي");
+    });
+  }
+});
+
+document.addEventListener("change", function(e){
+  if(e.target && (e.target.id === "fileCam" || e.target.id === "fileLib")){
+    var f = e.target.files && e.target.files[0];
+    if(f) handlePhoto(f);
+    try{ e.target.value = ""; }catch(err){}
+  }
+  if(e.target && e.target.id === "fileImport"){
+    var b = e.target.files && e.target.files[0];
+    if(b) importData(b);
+    try{ e.target.value = ""; }catch(err){}
+  }
+});
+
+document.getElementById("sheet").addEventListener("click", function(e){
+  if(e.target && e.target.id === "sheet") closeSheet();
+});
+
+window.addEventListener("hashchange", function(){
+  var r = (location.hash || "").replace(/^#\/?/, "") || "today";
+  if(["today","wardrobe","add","settings"].indexOf(r) < 0) r = "today";
+  if(r !== S.route){ S.route = r; render(); }
+});
+
+/* ---------- التشغيل ---------- */
+function boot(){
+  var saved = Store.getSettings();
+  S.settings = Object.assign(defaultSettings(), saved || {});
+  if(!S.settings.city) S.settings.city = "الخصوص";
+
+  var r = (location.hash || "").replace(/^#\/?/, "") || "today";
+  if(["today","wardrobe","add","settings"].indexOf(r) < 0) r = "today";
+  S.route = r;
+
+  Store.init().then(function(){ return Store.all(); }).then(function(items){
+    S.items = (items || []).filter(function(x){ return x && x.id && x.photo && x.cat && x.color && x.warmth; });
+    S.items.sort(function(a, b){ return (b.created || 0) - (a.created || 0); });
+
+    if(S.settings.manualTemp != null){
+      S.weather = {temp:S.settings.manualTemp, feels:S.settings.manualTemp, min:S.settings.manualTemp,
+                   max:S.settings.manualTemp, code:0, city:cityObj(S.settings.city).name, at:nowMs(), manual:true};
+      S.wstate = "ok";
+    } else if(S.settings.lastWeather && S.settings.lastWeather.temp != null){
+      S.weather = S.settings.lastWeather;
+      S.wstate = "stale";
+    }
+    render();
+    if(S.route === "today" && S.settings.manualTemp == null) loadWeather();
+  }).catch(function(){
+    S.items = [];
+    render();
+    toast("المتصفح مش راضي يفتح التخزين");
+  });
+}
+boot();
+</script>
+</body>
+</html>
